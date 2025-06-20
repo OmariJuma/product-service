@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: pass1234
+      POSTGRES_DB: productDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data:/data/db

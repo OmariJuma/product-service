@@ -4,6 +4,7 @@ import com.omarjuma.microservices.productService.dto.ProductRequest;
 import com.omarjuma.microservices.productService.dto.ProductResponse;
 import com.omarjuma.microservices.productService.service.ProductService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,6 +28,11 @@ public class productController {
     @ResponseStatus(HttpStatus.OK)
     public List<ProductResponse> getAllProducts() {
         return productService.getAllProducts();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteProduct(@PathVariable Long id){
+        return ResponseEntity.status(HttpStatus.OK).body(productService.deleteProduct(id));
     }
 
 }

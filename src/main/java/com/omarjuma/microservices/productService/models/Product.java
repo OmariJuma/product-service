@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Entity
 @Table(name = "products")
@@ -21,6 +22,10 @@ public class Product {
     private String name;
     private String description;
     private Double price;
+    private UUID merchantId;
+    private Enum<CategoriesEnum> category;
+    private String defaultImage;
+    private String[] imagesUrl;
     private Instant createdAt;
     private Instant updatedAt;
 }
